@@ -56,9 +56,9 @@ jobs:
       - name: Update Deployment Manifest
         run: |
           echo "Updating image tag in Deployment.yaml..."
-          sed -i "s|${IMAGE_NAME}:.*|${IMAGE_NAME}:${GITHUB_RUN_NUMBER}|g" Deployments Files/Deployment.yaml
+          sed -i "s|${IMAGE_NAME}:.*|${IMAGE_NAME}:${GITHUB_RUN_NUMBER}|g" "Deployments Files/Deployment.yaml"
           echo "Updated Deployment.yaml content:"
-          cat Deployments Files/Deployment.yaml
+          cat "Deployments Files/Deployment.yaml"
 
       # Commit Manifest Update
       - name: Commit and Push Deployment File
