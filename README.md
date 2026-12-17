@@ -190,7 +190,7 @@ The pipeline performs the following tasks:
 
 Workflow reference:
 
-https://github.com/karthikpatelmarkhale/Github_Actions_Argo-CD_Project.git/main/.github/workflows/cicd.yaml
+https://github.com/karthikpatelmarkhale/Github_Actions_Argo-CD_Project/blob/main/.github/workflows/cicd.yaml
 
 ## 7. Configure Argo CD Application
 
