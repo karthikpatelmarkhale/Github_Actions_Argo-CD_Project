@@ -87,13 +87,23 @@ jobs:
           sudo mv argocd /usr/local/bin/
 
       # Sync with ArgoCD
+      
+      # Sync with ArgoCD
       - name: ArgoCD Login
+        env:
+          ARGOCD_SERVER: ${{ secrets.ARGOCD_SERVER }}
+          ARGOCD_PASSWORD: ${{ secrets.ARGOCD_PASSWORD }}
         run: |
+          if [ -z "$ARGOCD_SERVER" ]; then
+            echo "ERROR: ARGOCD_SERVER secret is empty"
+            exit 1
+          fi
+
           argocd login "$ARGOCD_SERVER" \
-          --username admin \
-          --password "$ARGOCD_PASSWORD" \
-          --insecure
+            --username admin \
+            --password "$ARGOCD_PASSWORD" \
+            --insecure
 
       - name: Deploy Application
         run: |
-           argocd app sync karthikpatel
+          argocd app sync karthikpatel
