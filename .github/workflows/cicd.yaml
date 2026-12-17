@@ -87,8 +87,13 @@ jobs:
           sudo mv argocd /usr/local/bin/
 
       # Sync with ArgoCD
-      - name: Trigger ArgoCD Sync
+      - name: ArgoCD Login
         run: |
-          argocd login ${{ secrets.ARGOCD_SERVER }} --username admin --password ${{ secrets.ARGOCD_PASSWORD }} --insecure
-          argocd app sync karthikpatel
-          argocd app wait karthikpatel --health --timeout 15
+          argocd login "$ARGOCD_SERVER" \
+          --username admin \
+          --password "$ARGOCD_PASSWORD" \
+          --insecure
+
+      - name: Deploy Application
+        run: |
+           argocd app sync karthikpatel
