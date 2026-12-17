@@ -308,7 +308,7 @@ argocd app get my-app
 Get the LoadBalancer DNS:
 
 ```bash
-kubectl get svc -n default
+kubectl get svc -n mkp
 ```
 
 Copy the EXTERNAL-IP of the application LoadBalancer and open it in your browser:
