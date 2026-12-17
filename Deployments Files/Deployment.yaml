@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: webcont
-          image: karthikpatelmarkhale/webapp:1
+          image: karthikpatelmarkhale/webapp:30
           ports:
             - containerPort: 8080
 
